@@ -5,6 +5,9 @@ import { Providers } from "@/components/providers";
 export const metadata: Metadata = {
   title: { default: "Social Media Auditor", template: "%s · Social Media Auditor" },
   description: "Auditorías profesionales de redes sociales con puntuación por criterios e inteligencia artificial.",
+  applicationName: "Social Media Auditor",
+  appleWebApp: { capable: true, title: "SM Auditor", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = { themeColor: "#F8F9FA" };

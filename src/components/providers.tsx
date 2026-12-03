@@ -47,6 +47,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
     return sb ? new SupabaseStore(sb) : null;
   }, []);
 
+  // Service worker para que la app sea instalable (PWA). Solo en producción.
+  React.useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }, []);
+
   React.useEffect(() => {
     const sb = getSupabaseBrowser();
     if (!sb || !isSupabaseConfigured) {
